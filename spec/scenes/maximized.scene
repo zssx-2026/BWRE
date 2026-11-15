@@ -1,0 +1,20 @@
+# BWRE scene: maximized window with an open menu
+scene maximized 1920 1080 1.0 maximized 1 "BWRE — poster-final.bwre"
+theme bg=#1b1b1b chrome=#2b2b2b border=#0e0e0e text=#d6d6d6 accent=#2d7ff9 panel=#232323 panelHeader=#2f2f2f tabActive=#3a3a3a tabIdle=#262626 btnHover=#3f3f3f radius=8 titleH=40 tabH=32 panelH=28 statusH=24 splitW=6 btnW=46
+dock 0 h 0.62
+dock 1 panel documents
+dock 1 v 0.5
+dock 2 panel layers
+dock 2 panel history
+tabs 3 "poster-final.bwre" "Untitled-1.bwre" "notes.txt"
+active 2
+menu 1 4 "New…" "Open…" "Save" "Export…"
+hits 8
+hit 20 20
+hit 100 52
+hit 1900 20
+hit 1880 20
+hit 1000 500
+hit 700 700
+hit 960 600
+hit 40 1200

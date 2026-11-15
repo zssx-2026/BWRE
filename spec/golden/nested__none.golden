@@ -1,0 +1,36 @@
+BWRE/1 reference
+L frame frame 0 0 960 600
+L titlebar titlebar 0 0 960 40
+L button.min button 822 0 46 40
+L button.max button 868 0 46 40
+L button.close button 914 0 46 40
+L tabstrip tabstrip 0 40 960 32
+L tab.0 tab 8 40 120 32
+L tabclose.0 tabclose 104 48 16 16
+L tab.1 tab 130 40 120 32
+L tabclose.1 tabclose 226 48 16 16
+L statusbar statusbar 0 576 960 24
+L docarea docarea 0 72 960 504
+L panel.documents panel 0 72 525 504
+L panelheader.documents panelheader 0 72 525 28
+L splitter.1 splitter 525 72 6 504
+L panel.layers panel 531 72 429 224
+L panelheader.layers panelheader 531 72 429 28
+L splitter.2 splitter 531 296 429 6
+L panel.history panel 531 302 212 274
+L panelheader.history panelheader 531 302 212 28
+L splitter.3 splitter 743 302 6 274
+L panel.color panel 749 302 211 274
+L panelheader.color panelheader 749 302 211 28
+H 480 300 client
+H 700 120 client
+H 700 300 splitter.2
+H 560 300 splitter.2
+H 480 520 client
+H 200 20 caption
+H 900 20 button.max
+H 930 300 splitter.2
+H 700 560 client
+H 5 5 resize.nw
+S active=1 state=normal tab=1 menu=0 ratios=1:550;2:450;3:500
+END

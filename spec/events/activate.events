@@ -1,0 +1,4 @@
+# inactive window: click client to activate, then double-click the caption
+down 320 300
+up 320 300
+dbl 320 16

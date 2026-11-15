@@ -1,0 +1,8 @@
+# open menu already open: click second item, then hover, then Escape
+down 60 52
+up 60 52
+move 60 84
+move 60 116
+down 60 116
+up 60 116
+key Escape

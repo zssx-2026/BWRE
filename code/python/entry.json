@@ -1,0 +1,11 @@
+{
+  "id": "python",
+  "dir": "code/python",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "python 3.14.7 (Windows, tkinter 9.0)",
+  "run": "python code/python/cli.py",
+  "build": "python code/python/build.py",
+  "native": true,
+  "notes": "library bwre/ + thin CLI; hub/python holds a wheel built offline by build.py; demo_tk.py is the frameless tkinter window"
+}

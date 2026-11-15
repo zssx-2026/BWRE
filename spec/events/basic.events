@@ -1,0 +1,9 @@
+# drag the caption, snap to top, release, then double-click to maximize
+down 640 20
+move 700 60
+move 720 80
+move 640 4
+up 640 4
+dbl 640 20
+down 1200 20
+up 1200 20

@@ -1,0 +1,8 @@
+# drag the outer horizontal splitter then the inner horizontal splitter
+down 528 300
+move 500 300
+move 460 300
+up 460 300
+down 700 300
+move 700 330
+up 700 330

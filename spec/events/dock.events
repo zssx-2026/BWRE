@@ -1,0 +1,11 @@
+# splitter drag, tab activation, tab close, panel header drag
+down 918 300
+move 860 300
+move 800 300
+up 800 300
+down 200 56
+up 200 56
+down 1180 60
+up 1180 60
+down 1000 150
+up 1000 150

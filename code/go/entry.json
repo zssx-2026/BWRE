@@ -1,0 +1,11 @@
+{
+  "id": "go",
+  "dir": "code/go",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "go 1.27.3 windows/amd64",
+  "run": "go -C code/go run ./cmd/bwre",
+  "build": "go -C code/go build -o ../../hub/go/bwre.exe ./cmd/bwre",
+  "native": false,
+  "notes": "Package bwre (go.mod) + thin CLI; integer permille layout, byte-exact canonical output."
+}

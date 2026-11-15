@@ -1,0 +1,11 @@
+{
+  "id": "c",
+  "dir": "code/c",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "gcc 16.1.0 (MinGW-w64 UCRT)",
+  "run": "code\\c\\bwre.exe",
+  "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/c/build.ps1",
+  "native": true,
+  "notes": "C99 library (bwre.h/bwre.c) + CLI + Win32 undecorated window demo"
+}

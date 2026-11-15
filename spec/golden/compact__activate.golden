@@ -1,0 +1,27 @@
+BWRE/1 reference
+L frame frame 0 0 640 420
+L titlebar titlebar 0 0 640 32
+L button.min button 526 0 38 32
+L button.max button 564 0 38 32
+L button.close button 602 0 38 32
+L tabstrip tabstrip 0 32 640 28
+L tab.0 tab 8 32 158 28
+L tabclose.0 tabclose 142 38 16 16
+L statusbar statusbar 0 400 640 20
+L docarea docarea 0 60 640 340
+L panel.canvas panel 0 60 640 216
+L panelheader.canvas panelheader 0 60 640 24
+L splitter.1 splitter 0 276 640 4
+L panel.console panel 0 280 640 120
+L panelheader.console panelheader 0 280 640 24
+H 2 2 resize.nw
+H 638 2 resize.ne
+H 320 16 caption
+H 60 44 tab.0
+H 320 300 panelheader.console
+H 320 410 statusbar
+O activate
+O panel.drag console
+O maximize
+S active=1 state=maximized tab=0 menu=0 ratios=1:700
+END

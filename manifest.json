@@ -1,0 +1,25 @@
+{
+  "spec": "BWRE/1",
+  "cases": [
+    "editor__none",
+    "editor__basic",
+    "editor__dock",
+    "maximized__menu",
+    "maximized__none",
+    "compact__none",
+    "compact__activate",
+    "nested__none",
+    "nested__nested"
+  ],
+  "languages": [
+    {
+      "id": "reference",
+      "dir": "spec/reference",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "node >= 20",
+      "run": "node spec/reference/engine.mjs",
+      "svg": true
+    }
+  ]
+}

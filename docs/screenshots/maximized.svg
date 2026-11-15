@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1b1b1b"/>
+<rect x="0" y="0" width="1920" height="1080" fill="#1b1b1b" />
+<rect x="0" y="0" width="1920" height="40" fill="#2b2b2b" />
+<rect x="0" y="40" width="1920" height="32" fill="#2b2b2b" />
+<rect x="8" y="40" width="179" height="32" fill="#262626" />
+<text x="22" y="61" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">poster-final.bwre</text>
+<text x="167" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#8a8a8a" text-anchor="start">×</text>
+<rect x="189" y="40" width="165" height="32" fill="#262626" />
+<text x="203" y="61" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">Untitled-1.bwre</text>
+<text x="334" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#8a8a8a" text-anchor="start">×</text>
+<rect x="356" y="40" width="123" height="32" fill="#3a3a3a" />
+<rect x="356" y="40" width="123" height="2" fill="#2d7ff9"/>
+<text x="370" y="61" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">notes.txt</text>
+<text x="459" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#8a8a8a" text-anchor="start">×</text>
+<rect x="0" y="1056" width="1920" height="24" fill="#2b2b2b" />
+<text x="10" y="1072" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">BWRE/1  1920 × 1080   zoom 100%   maximized</text>
+<rect x="0" y="72" width="1187" height="984" fill="#232323" />
+<rect x="0" y="72" width="1187" height="28" fill="#2f2f2f" />
+<text x="10" y="91" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="600" fill="#d6d6d6" text-anchor="start">documents</text>
+<rect x="1187" y="72" width="6" height="984" fill="#0e0e0e" />
+<rect x="1193" y="72" width="727" height="489" fill="#232323" />
+<rect x="1193" y="72" width="727" height="28" fill="#2f2f2f" />
+<text x="1203" y="91" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="600" fill="#d6d6d6" text-anchor="start">layers</text>
+<rect x="1193" y="561" width="727" height="6" fill="#0e0e0e" />
+<rect x="1193" y="567" width="727" height="489" fill="#232323" />
+<rect x="1193" y="567" width="727" height="28" fill="#2f2f2f" />
+<text x="1203" y="586" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="600" fill="#d6d6d6" text-anchor="start">history</text>
+<rect x="8" y="40" width="200" height="128" fill="#2f2f2f" stroke="#0e0e0e" stroke-width="1"/>
+<rect x="8" y="40" width="200" height="32" fill="#2f2f2f" />
+<text x="20" y="61" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">New…</text>
+<rect x="8" y="72" width="200" height="32" fill="#2f2f2f" />
+<text x="20" y="93" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">Open…</text>
+<rect x="8" y="104" width="200" height="32" fill="#2f2f2f" />
+<text x="20" y="125" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">Save</text>
+<rect x="8" y="136" width="200" height="32" fill="#2f2f2f" />
+<text x="20" y="157" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#d6d6d6" text-anchor="start">Export…</text>
+<line x1="1799" y1="20" x2="1811" y2="20" stroke="#c8c8c8" stroke-width="1.5"/>
+<rect x="1846" y="15" width="10" height="10" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<line x1="1892" y1="15" x2="1902" y2="25" stroke="#c8c8c8" stroke-width="1.5"/>
+<line x1="1902" y1="15" x2="1892" y2="25" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="122" y="25" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="400" fill="#c8c8c8" text-anchor="end">BWRE — poster-final.bwre</text>
+<rect width="1920" height="1080" fill="none" stroke="#0e0e0e" stroke-width="1"/>
+</svg>

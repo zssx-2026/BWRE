@@ -1,0 +1,11 @@
+{
+  "id": "java",
+  "dir": "code/java",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "javac 25.0.3 (Windows), --release 17",
+  "run": "java -cp hub/java/bwre.jar bwre.Main",
+  "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/java/build.ps1",
+  "native": true,
+  "notes": "library API (Layout/HitTest/Engine) + thin CLI + undecorated Swing demo (--gui); artifact hub/java/bwre.jar"
+}

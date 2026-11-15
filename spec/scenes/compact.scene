@@ -1,0 +1,16 @@
+# BWRE scene: compact inactive window, single panel, custom metrics
+scene compact 640 420 1.0 normal 0 "BWRE — inspector"
+theme bg=#202020 chrome=#303030 border=#101010 text=#cccccc accent=#e08a3c panel=#262626 panelHeader=#343434 tabActive=#3d3d3d tabIdle=#282828 btnHover=#444444 radius=6 titleH=32 tabH=28 panelH=24 statusH=20 splitW=4 btnW=38
+dock 0 v 0.7
+dock 1 panel canvas
+dock 1 panel console
+tabs 1 "inspector.bwre"
+active 0
+menu 0 0
+hits 6
+hit 2 2
+hit 638 2
+hit 320 16
+hit 60 44
+hit 320 300
+hit 320 410
