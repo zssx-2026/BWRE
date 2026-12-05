@@ -1,0 +1,11 @@
+{
+  "id": "cpp",
+  "dir": "code/cpp",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "g++ 16.1.0 (MinGW-w64 UCRT, -std=c++17)",
+  "run": "code\\cpp\\bwre.exe",
+  "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/cpp/build.ps1",
+  "native": true,
+  "notes": "C++17 library (bwre.hpp/bwre.cpp) + CLI + Win32 undecorated window demo"
+}

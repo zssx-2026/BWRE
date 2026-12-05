@@ -1,0 +1,11 @@
+{
+  "id": "csharp",
+  "dir": "code/csharp",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": ".NET Framework 4.0 csc.exe (C# 5)",
+  "run": "code\\csharp\\bin\\BwreCli.exe",
+  "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code\\csharp\\build.ps1",
+  "native": false,
+  "notes": "Bwre.dll library + BwreCli.exe + WinForms frameless demo"
+}

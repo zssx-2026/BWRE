@@ -1,0 +1,11 @@
+{
+  "id": "php",
+  "dir": "code/php",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "php 8 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs php code/php/bin/bwre.php",
+  "build": "wsl sh code/php/build.sh",
+  "native": false,
+  "notes": "composer-style package (composer.json + src/Bwre.php); hub/php holds a phar plus the source zip; no PHP GUI toolkit"
+}

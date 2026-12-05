@@ -36,7 +36,26 @@ node tools/render/svg.mjs --scene spec/scenes/editor.scene --out docs/screenshot
 
 ## 一致性矩阵
 
-<!-- MATRIX -->
+| language | tier | cases | status |
+|---|---|---|---|
+| awk | full | 9/9 | PASS |
+| c | full | 9/9 | PASS |
+| cpp | full | 9/9 | PASS |
+| csharp | full | 9/9 | PASS |
+| dart | full | 0/9 | FAIL |
+| fortran | full | 9/9 | PASS |
+| go | full | 9/9 | PASS |
+| java | full | 9/9 | PASS |
+| perl | full | 0/9 | FAIL |
+| php | full | 0/9 | FAIL |
+| python | full | 9/9 | PASS |
+| reference | full | 9/9 | PASS |
+| ruby | full | 0/9 | FAIL |
+| rust | full | 9/9 | PASS |
+| vb | full | 9/9 | PASS |
+| zig | full | 0/9 | FAIL |
+
+合计：11/16 个语言全部用例通过（9 个用例）。
 
 ## 规范要点（为什么这样设计）
 

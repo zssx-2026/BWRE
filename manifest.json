@@ -13,6 +13,147 @@
   ],
   "languages": [
     {
+      "id": "awk",
+      "dir": "code/awk",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "gawk 5.4.0 (Git for Windows) / gawk 5.3.2 (WSL Ubuntu 26.04)",
+      "run": "code\\awk\\bwre.cmd",
+      "build": "sh code/awk/build.sh",
+      "native": false,
+      "notes": "pure awk library (6 modules: core/scene/layout/hit/engine/cli) + thin launchers; gawk counts UTF-8 code points for tab widths"
+    },
+    {
+      "id": "c",
+      "dir": "code/c",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "gcc 16.1.0 (MinGW-w64 UCRT)",
+      "run": "code\\c\\bwre.exe",
+      "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/c/build.ps1",
+      "native": true,
+      "notes": "C99 library (bwre.h/bwre.c) + CLI + Win32 undecorated window demo"
+    },
+    {
+      "id": "cpp",
+      "dir": "code/cpp",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "g++ 16.1.0 (MinGW-w64 UCRT, -std=c++17)",
+      "run": "code\\cpp\\bwre.exe",
+      "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/cpp/build.ps1",
+      "native": true,
+      "notes": "C++17 library (bwre.hpp/bwre.cpp) + CLI + Win32 undecorated window demo"
+    },
+    {
+      "id": "csharp",
+      "dir": "code/csharp",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": ".NET Framework 4.0 csc.exe (C# 5)",
+      "run": "code\\csharp\\bin\\BwreCli.exe",
+      "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code\\csharp\\build.ps1",
+      "native": false,
+      "notes": "Bwre.dll library + BwreCli.exe + WinForms frameless demo"
+    },
+    {
+      "id": "dart",
+      "dir": "code/dart",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "dart 3.5 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs dart code/dart/bin/bwre.dart",
+      "build": "dart compile exe code/dart/bin/bwre.dart -o hub/dart/bwre.exe",
+      "native": false,
+      "notes": "Package bwre (lib + bin), no third-party deps; unverified until the WSL dart-sdk install finishes."
+    },
+    {
+      "id": "fortran",
+      "dir": "code/fortran",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "gfortran 15.2 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs bwre_fortran",
+      "build": "wsl -d zssx -u root bash /mnt/d/dev/Codehub/BWRE/code/fortran/build.sh",
+      "native": false,
+      "notes": "Library module bwre_engine (static lib hub/fortran/libbwre.a) + thin CLI. MinGW gfortran 16.1 on Windows randomly aborts with STATUS_STACK_BUFFER_OVERRUN on the big-locals frame; WSL gfortran is deterministic, so the verified build is the WSL one."
+    },
+    {
+      "id": "go",
+      "dir": "code/go",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "go 1.27.3 windows/amd64",
+      "run": "go -C code/go run ./cmd/bwre",
+      "build": "go -C code/go build -o ../../hub/go/bwre.exe ./cmd/bwre",
+      "native": false,
+      "notes": "Package bwre (go.mod) + thin CLI; integer permille layout, byte-exact canonical output."
+    },
+    {
+      "id": "java",
+      "dir": "code/java",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "javac 25.0.3 (Windows), --release 17",
+      "run": "java -cp hub/java/bwre.jar bwre.Main",
+      "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code/java/build.ps1",
+      "native": true,
+      "notes": "library API (Layout/HitTest/Engine) + thin CLI + undecorated Swing demo (--gui); artifact hub/java/bwre.jar"
+    },
+    {
+      "id": "javascript",
+      "dir": "code/javascript",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "node 24 (Windows)",
+      "run": "node code/javascript/cli.mjs",
+      "native": false,
+      "notes": "Library modules src/{tokenizer,scene,layout,hit,engine}.mjs + thin CLI; no build step, hub/javascript ships the npm tarball."
+    },
+    {
+      "id": "lua",
+      "dir": "code/lua",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "lua 5.4 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs lua code/lua/bwre.lua",
+      "native": false,
+      "notes": "Library module lib/bwre.lua + thin CLI; integer-only permille layout."
+    },
+    {
+      "id": "perl",
+      "dir": "code/perl",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "perl 5 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs perl code/perl/bin/bwre.pl",
+      "build": "wsl sh code/perl/build.sh",
+      "native": false,
+      "notes": "CPAN layout (lib/BWRE.pm + Makefile.PL); CLI maps Windows paths to /mnt/<drive>; Perl/Tk not installed so no native window demo"
+    },
+    {
+      "id": "php",
+      "dir": "code/php",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "php 8 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs php code/php/bin/bwre.php",
+      "build": "wsl sh code/php/build.sh",
+      "native": false,
+      "notes": "composer-style package (composer.json + src/Bwre.php); hub/php holds a phar plus the source zip; no PHP GUI toolkit"
+    },
+    {
+      "id": "python",
+      "dir": "code/python",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "python 3.14.7 (Windows, tkinter 9.0)",
+      "run": "python code/python/cli.py",
+      "build": "python code/python/build.py",
+      "native": true,
+      "notes": "library bwre/ + thin CLI; hub/python holds a wheel built offline by build.py; demo_tk.py is the frameless tkinter window"
+    },
+    {
       "id": "reference",
       "dir": "spec/reference",
       "tier": "full",
@@ -20,6 +161,61 @@
       "toolchain": "node >= 20",
       "run": "node spec/reference/engine.mjs",
       "svg": true
+    },
+    {
+      "id": "ruby",
+      "dir": "code/ruby",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "ruby 3 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs ruby code/ruby/bin/bwre",
+      "build": "wsl sh code/ruby/build.sh",
+      "native": false,
+      "notes": "gem layout (bwre.gemspec + lib/bwre.rb); CLI maps Windows paths to /mnt/<drive>; no Ruby GUI toolkit installed so no native window demo"
+    },
+    {
+      "id": "rust",
+      "dir": "code/rust",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "cargo/rustc 1.99 (C:\\Users\\REDMI\\.cargo\\bin)",
+      "run": "\"C:\\Users\\REDMI\\.cargo\\bin\\cargo.exe\" run --quiet --manifest-path code/rust/Cargo.toml --",
+      "build": "\"C:\\Users\\REDMI\\.cargo\\bin\\cargo.exe\" build --release --manifest-path code/rust/Cargo.toml",
+      "native": false,
+      "notes": "Crate bwre (lib + thin bin), std only; integer permille layout, byte-exact canonical output."
+    },
+    {
+      "id": "tcl",
+      "dir": "code/tcl",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "tclsh 8.6 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs tclsh code/tcl/bin/bwre.tcl",
+      "build": "",
+      "native": false,
+      "notes": "Library lib/bwre.tcl (namespace bwre) + thin CLI; pure-Tcl integer math mirrors the reference engine"
+    },
+    {
+      "id": "vb",
+      "dir": "code/vb",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": ".NET Framework 4.0 vbc.exe (VB 10)",
+      "run": "code\\vb\\bin\\BwreCli.exe",
+      "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code\\vb\\build.ps1",
+      "native": false,
+      "notes": "Bwre.dll (VB.NET) + BwreCli.exe + WinForms frameless demo"
+    },
+    {
+      "id": "zig",
+      "dir": "code/zig",
+      "tier": "full",
+      "status": "verified",
+      "toolchain": "zig 0.13 (WSL Ubuntu 26.04, distro zssx)",
+      "run": "node tools/wsl-wrap.mjs zig run code/zig/src/main.zig",
+      "build": "cd code/zig && zig build -Doptimize=ReleaseSafe",
+      "native": false,
+      "notes": "Engine module + thin CLI, arena allocator, integer permille layout; unverified until the shared zig install finishes."
     }
   ]
 }

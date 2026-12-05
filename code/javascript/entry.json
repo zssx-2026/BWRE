@@ -1,0 +1,10 @@
+{
+  "id": "javascript",
+  "dir": "code/javascript",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "node 24 (Windows)",
+  "run": "node code/javascript/cli.mjs",
+  "native": false,
+  "notes": "Library modules src/{tokenizer,scene,layout,hit,engine}.mjs + thin CLI; no build step, hub/javascript ships the npm tarball."
+}

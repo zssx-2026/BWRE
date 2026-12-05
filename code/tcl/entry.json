@@ -1,0 +1,11 @@
+{
+  "id": "tcl",
+  "dir": "code/tcl",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "tclsh 8.6 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs tclsh code/tcl/bin/bwre.tcl",
+  "build": "",
+  "native": false,
+  "notes": "Library lib/bwre.tcl (namespace bwre) + thin CLI; pure-Tcl integer math mirrors the reference engine"
+}

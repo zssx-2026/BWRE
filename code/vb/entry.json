@@ -1,0 +1,11 @@
+{
+  "id": "vb",
+  "dir": "code/vb",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": ".NET Framework 4.0 vbc.exe (VB 10)",
+  "run": "code\\vb\\bin\\BwreCli.exe",
+  "build": "powershell -NoProfile -ExecutionPolicy Bypass -File code\\vb\\build.ps1",
+  "native": false,
+  "notes": "Bwre.dll (VB.NET) + BwreCli.exe + WinForms frameless demo"
+}

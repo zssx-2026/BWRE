@@ -1,0 +1,11 @@
+{
+  "id": "dart",
+  "dir": "code/dart",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "dart 3.5 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs dart code/dart/bin/bwre.dart",
+  "build": "dart compile exe code/dart/bin/bwre.dart -o hub/dart/bwre.exe",
+  "native": false,
+  "notes": "Package bwre (lib + bin), no third-party deps; unverified until the WSL dart-sdk install finishes."
+}

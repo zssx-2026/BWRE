@@ -1,0 +1,80 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+#
+# BWRE/1 thin CLI.  usage:
+#   bwre --scene <path.scene> [--events <path.events>] [--lang <id>]
+#   bwre --self-test
+#
+# Windows paths ("D:\dir\x.scene") are accepted and mapped to /mnt/d/dir/x.scene
+# so the same command line works from cmd.exe, PowerShell and inside WSL.
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'bwre'
+
+SELFTEST_SCENE = <<~SCENE
+  scene selftest 640 420 1.0 normal 1 "BWRE - selftest"
+  theme titleH=32 tabH=28 panelH=24 statusH=20 splitW=4 btnW=38
+  dock 0 v 0.7
+  dock 1 panel canvas
+  dock 1 panel console
+  tabs 2 "a.bwre" "b.bwre"
+  active 0
+  menu 0 0
+  hits 3
+  hit 2 2
+  hit 320 16
+  hit 320 300
+SCENE
+
+SELFTEST_EVENTS = <<~EVENTS
+  down 320 300
+  move 320 290
+  up 320 290
+  dbl 320 16
+EVENTS
+
+def wsl_path(path)
+  return path unless path =~ /\A([A-Za-z]):[\\\/]/
+
+  "/mnt/#{Regexp.last_match(1).downcase}#{path[2..].tr('\\', '/')}"
+end
+
+def read_text(path)
+  File.read(path, mode: 'rb:BOM|UTF-8').gsub(/\r\n/, "\n")
+end
+
+def main(argv)
+  scene_path = nil
+  events_path = nil
+  lang = 'ruby'
+  i = 0
+  while i < argv.length
+    case argv[i]
+    when '--scene'
+      scene_path = wsl_path(argv[i + 1].to_s)
+      i += 2
+    when '--events'
+      events_path = wsl_path(argv[i + 1].to_s)
+      i += 2
+    when '--lang'
+      lang = argv[i + 1].to_s
+      i += 2
+    when '--self-test'
+      $stdout.write(BWRE.canonical(BWRE.parse_scene(SELFTEST_SCENE),
+                                   BWRE.parse_events(SELFTEST_EVENTS), lang))
+      return 0
+    else
+      i += 1
+    end
+  end
+  if scene_path.nil? || scene_path.empty?
+    warn 'usage: bwre --scene <path.scene> [--events <path.events>] [--lang <id>] | --self-test'
+    return 2
+  end
+  sc = BWRE.parse_scene(read_text(scene_path))
+  ev = events_path ? BWRE.parse_events(read_text(events_path)) : []
+  $stdout.write(BWRE.canonical(sc, ev, lang))
+  0
+end
+
+exit(main(ARGV))

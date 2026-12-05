@@ -94,3 +94,9 @@ function bwre_trim(s) {
   sub(/[ \t\r\f\v]+$/, "", s)
   return s
 }
+# Spec constants (SPEC.md 4). Kept in a BEGIN block because awk has no top-level
+# constant statements outside a rule.
+BEGIN {
+  MIN_CHILD = 120
+  RESIZE_PX = 6
+}

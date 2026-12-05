@@ -1,0 +1,11 @@
+{
+  "id": "perl",
+  "dir": "code/perl",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "perl 5 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs perl code/perl/bin/bwre.pl",
+  "build": "wsl sh code/perl/build.sh",
+  "native": false,
+  "notes": "CPAN layout (lib/BWRE.pm + Makefile.PL); CLI maps Windows paths to /mnt/<drive>; Perl/Tk not installed so no native window demo"
+}

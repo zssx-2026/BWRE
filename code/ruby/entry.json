@@ -1,0 +1,11 @@
+{
+  "id": "ruby",
+  "dir": "code/ruby",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "ruby 3 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs ruby code/ruby/bin/bwre",
+  "build": "wsl sh code/ruby/build.sh",
+  "native": false,
+  "notes": "gem layout (bwre.gemspec + lib/bwre.rb); CLI maps Windows paths to /mnt/<drive>; no Ruby GUI toolkit installed so no native window demo"
+}

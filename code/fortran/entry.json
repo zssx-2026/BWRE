@@ -1,0 +1,11 @@
+{
+  "id": "fortran",
+  "dir": "code/fortran",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "gfortran 15.2 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs bwre_fortran",
+  "build": "wsl -d zssx -u root bash /mnt/d/dev/Codehub/BWRE/code/fortran/build.sh",
+  "native": false,
+  "notes": "Library module bwre_engine (static lib hub/fortran/libbwre.a) + thin CLI. MinGW gfortran 16.1 on Windows randomly aborts with STATUS_STACK_BUFFER_OVERRUN on the big-locals frame; WSL gfortran is deterministic, so the verified build is the WSL one."
+}

@@ -4,6 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
+
 /* Built-in scene used by --self-test: a two-panel dock with one tab. */
 static const char* SELFTEST_SCENE =
     "scene selftest 640 420 1.0 normal 1 \"BWRE self test\"\n"
@@ -62,6 +67,9 @@ int main(int argc, char** argv) {
     BwreEvent ev[BWRE_MAX_EVENTS];
     int nev = 0;
 
+#ifdef _WIN32
+    _setmode(_fileno(stdout), _O_BINARY);  /* canonical output is LF only */
+#endif
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--scene") && i + 1 < argc) scenePath = argv[++i];
         else if (!strcmp(argv[i], "--events") && i + 1 < argc) eventsPath = argv[++i];

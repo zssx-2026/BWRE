@@ -1,0 +1,11 @@
+{
+  "id": "awk",
+  "dir": "code/awk",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "gawk 5.4.0 (Git for Windows) / gawk 5.3.2 (WSL Ubuntu 26.04)",
+  "run": "code\\awk\\bwre.cmd",
+  "build": "sh code/awk/build.sh",
+  "native": false,
+  "notes": "pure awk library (6 modules: core/scene/layout/hit/engine/cli) + thin launchers; gawk counts UTF-8 code points for tab widths"
+}

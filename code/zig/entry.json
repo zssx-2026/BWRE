@@ -1,0 +1,11 @@
+{
+  "id": "zig",
+  "dir": "code/zig",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "zig 0.13 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs zig run code/zig/src/main.zig",
+  "build": "cd code/zig && zig build -Doptimize=ReleaseSafe",
+  "native": false,
+  "notes": "Engine module + thin CLI, arena allocator, integer permille layout; unverified until the shared zig install finishes."
+}

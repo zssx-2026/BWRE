@@ -1,0 +1,11 @@
+{
+  "id": "rust",
+  "dir": "code/rust",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "cargo/rustc 1.99 (C:\\Users\\REDMI\\.cargo\\bin)",
+  "run": "\"C:\\Users\\REDMI\\.cargo\\bin\\cargo.exe\" run --quiet --manifest-path code/rust/Cargo.toml --",
+  "build": "\"C:\\Users\\REDMI\\.cargo\\bin\\cargo.exe\" build --release --manifest-path code/rust/Cargo.toml",
+  "native": false,
+  "notes": "Crate bwre (lib + thin bin), std only; integer permille layout, byte-exact canonical output."
+}

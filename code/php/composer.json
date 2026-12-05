@@ -1,0 +1,23 @@
+{
+  "name": "bwre/bwre",
+  "description": "BWRE/1 self-rendered window engine: integer layout, pixel hit-test, interaction state machine",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "BWRE\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/bwre.php"
+  ],
+  "keywords": [
+    "bwre",
+    "layout",
+    "window",
+    "hit-test"
+  ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "bwre"
+version = "1.0.0"
+edition = "2021"
+description = "BWRE/1 self-rendered window engine (layout, hit-test, interaction state machine)"
+
+[lib]
+name = "bwre"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bwre"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

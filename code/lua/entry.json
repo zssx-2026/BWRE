@@ -1,0 +1,10 @@
+{
+  "id": "lua",
+  "dir": "code/lua",
+  "tier": "full",
+  "status": "verified",
+  "toolchain": "lua 5.4 (WSL Ubuntu 26.04, distro zssx)",
+  "run": "node tools/wsl-wrap.mjs lua code/lua/bwre.lua",
+  "native": false,
+  "notes": "Library module lib/bwre.lua + thin CLI; integer-only permille layout."
+}
