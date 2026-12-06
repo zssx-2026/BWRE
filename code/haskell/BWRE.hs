@@ -144,9 +144,10 @@ parseScene text = sc { scDock = dock }
       _ -> Just (fst (buildTree 0 dockLines))
     step (s, dl) raw =
       let l = trim raw
+          t = tokenize l
       in if null l || head l == '#'
            then (s, dl)
-           else case tokenize l of
+           else case t of
              [] -> (s, dl)
              (k:_) -> case k of
                "scene" -> (s
@@ -162,7 +163,6 @@ parseScene text = sc { scDock = dock }
                "hit" -> (s { scHits = scHits s ++ [(readIntDef (atS 1 t), readIntDef (atS 2 t))] }, dl)
                _ -> (s, dl)
       where
-        t = tokenize l
 
 parseDock :: [String] -> (Int, RawNode)
 parseDock t
@@ -351,7 +351,7 @@ step rs (Event typ a b) = case typ of
     y = readIntDef b
 
 handleDown :: RS -> Int -> Int -> RS
-handleDown rs x y = dispatch rs2 tok
+handleDown rs x y = dispatch rs2 tok x y
   where
     sc = rsScene rs
     tok0 = hitTest sc (layout sc (rsRatios rs)) x y (rsWinState rs) (rsMenu rs)
@@ -364,12 +364,12 @@ handleDown rs x y = dispatch rs2 tok
              , hitTest sc (layout sc (rsRatios rs1)) x y (rsWinState rs1) 0 )
         else (rs1, tok0)
 
-dispatch :: RS -> String -> RS
-dispatch rs tok
+dispatch :: RS -> String -> Int -> Int -> RS
+dispatch rs tok x y
   | tok == "caption" || tok == "tabstrip" =
-      rs { rsDrag = Just (Drag "move" "" 0 0 0 False), rsOps = "drag.start move" : rsOps rs }
+      rs { rsDrag = Just (Drag "move" "" 0 x y False), rsOps = "drag.start move" : rsOps rs }
   | Just e <- stripPrefix "resize." tok =
-      rs { rsDrag = Just (Drag "resize" e 0 0 0 False), rsOps = ("resize.start " ++ e) : rsOps rs }
+      rs { rsDrag = Just (Drag "resize" e 0 x y False), rsOps = ("resize.start " ++ e) : rsOps rs }
   | tok == "button.min" = rs { rsWinState = "minimized", rsOps = "minimize" : rsOps rs }
   | tok == "button.max" = toggleMax rs
   | tok == "button.close" = rs { rsOps = "close" : rsOps rs }
@@ -386,7 +386,7 @@ dispatch rs tok
       let idx = readIntDef i
       in rs { rsTab = idx, rsOps = ("activate-tab " ++ show idx) : rsOps rs }
   | Just s <- stripPrefix "splitter." tok =
-      rs { rsDrag = Just (Drag "splitter" "" (readIntDef s) 0 0 False)
+      rs { rsDrag = Just (Drag "splitter" "" (readIntDef s) x y False)
          , rsOps = ("splitter.start " ++ s) : rsOps rs }
   | Just nm <- stripPrefix "panelheader." tok =
       rs { rsOps = ("panel.drag " ++ nm) : rsOps rs }

@@ -15,10 +15,16 @@ const API = 'https://api.github.com';
 const H = { Authorization: 'token ' + TOKEN, 'User-Agent': 'bwre-push', Accept: 'application/vnd.github+json' };
 
 async function api(method, url, body) {
-  const res = await fetch(API + url, { method, headers: { ...H, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  const txt = await res.text();
-  if (!res.ok) throw new Error(method + ' ' + url + ' -> ' + res.status + ' ' + txt.slice(0, 300));
-  return txt ? JSON.parse(txt) : {};
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(API + url, { method, headers: { ...H, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      const txt = await res.text();
+      if (res.status >= 500 || res.status === 403) { await new Promise(r => setTimeout(r, 1500 * attempt)); continue; }
+      if (!res.ok) throw new Error(method + ' ' + url + ' -> ' + res.status + ' ' + txt.slice(0, 300));
+      return txt ? JSON.parse(txt) : {};
+    } catch (e) { if (attempt === 4) throw e; await new Promise(r => setTimeout(r, 1500 * attempt)); }
+  }
+  throw new Error('api retries exhausted');
 }
 
 async function ensureInitialized() {
@@ -45,7 +51,7 @@ async function worker() {
     if ((i + 1) % 50 === 0) console.log('  blobs ' + (i + 1) + '/' + files.length);
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: 2 }, worker));
 const tree = await api('POST', '/repos/' + OWNER + '/' + REPO + '/git/trees', { tree: blobs });
 let parents = [];
 try { const ref = await api('GET', '/repos/' + OWNER + '/' + REPO + '/git/ref/heads/' + BRANCH); parents = [ref.object.sha]; } catch {}

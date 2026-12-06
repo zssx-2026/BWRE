@@ -230,7 +230,7 @@ pub fn parseScene(alloc: std.mem.Allocator, text: []const u8) !Scene {
     while (lines.next()) |raw| {
         const line = std.mem.trim(u8, raw, " \t\r");
         if (line.len == 0 or line[0] == '#') continue;
-        var t = try tokenize(alloc, line);
+        const t = try tokenize(alloc, line);
         if (t.items.len == 0) continue;
         const head = t.items[0];
         if (std.mem.eql(u8, head, "scene")) {
@@ -311,7 +311,7 @@ pub fn parseEvents(alloc: std.mem.Allocator, text: []const u8) !std.ArrayList(Ev
     while (lines.next()) |raw| {
         const line = std.mem.trim(u8, raw, " \t\r");
         if (line.len == 0 or line[0] == '#') continue;
-        var t = try tokenize(alloc, line);
+        const t = try tokenize(alloc, line);
         if (t.items.len == 0) continue;
         try out.append(.{
             .typ = t.items[0],
