@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const ROOT = 'D:\\dev\\Codehub\\BWRE';
-const EXT = new Set(['.py', '.pl', '.pm', '.rb', '.php', '.mjs', '.js', '.lua', '.tcl', '.sh', '.R']);
+const EXT = new Set(['.py', '.pl', '.pm', '.rb', '.php', '.mjs', '.js', '.ts', '.lua', '.tcl', '.sh', '.R', '.hs', '.ml', '.mli', '.erl', '.hrl', '.zig', '.dart', '.scala', '.java', '.kt', '.c', '.cpp', '.cs', '.go', '.rs', '.pas', '.adb', '.ads', '.f90', '.f', '.cbl', '.cob', '.sol', '.v', '.sv', '.awk', '.sas', '.lisp', '.cl', '.scm', '.prolog', '.plsql', '.sql']);
 function walk(d) {
   const out = [];
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
